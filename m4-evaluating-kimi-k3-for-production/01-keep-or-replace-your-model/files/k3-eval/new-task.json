@@ -1,0 +1,1 @@
+{"id": "backoff", "request": "Write a Python function backoff_delays(attempts) for our SDK's retry loop. It returns a list with one delay in seconds per attempt, starting at 0.5 and doubling each time, never above 8.", "check": "assert backoff_delays(0) == []\nassert backoff_delays(1) == [0.5]\nassert backoff_delays(6) == [0.5, 1, 2, 4, 8, 8]\n"}
