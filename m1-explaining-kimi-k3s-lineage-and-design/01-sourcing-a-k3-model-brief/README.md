@@ -8,12 +8,14 @@ maker publishes its files.
 
 ## What you need
 
-- A Bash or Zsh terminal. Terminal on macOS works as it is, and so does a Linux terminal. On Windows, use Windows
-  Subsystem for Linux (WSL).
+- Visual Studio Code 1.151 or later. Any text editor works for the brief, but the steps below use Visual Studio Code
+  and its built-in terminal.
+- A Bash or Zsh shell. Visual Studio Code's terminal starts one on macOS and Linux. On Windows, install Windows
+  Subsystem for Linux (WSL) and Visual Studio Code's WSL extension, then keep the folder in WSL and open it from a WSL
+  window, so the terminal runs Bash.
 - curl 7.19 or later. Run `curl --version` to check yours.
 - [jq](https://jqlang.org/download/) 1.7 or later, which reads JSON files in the terminal. Run `jq --version` to check
   yours.
-- A text editor. The video uses Vim, but any editor works.
 
 The files are public, so there's no account to create and nothing to pay for.
 
@@ -21,12 +23,9 @@ The files are public, so there's no account to create and nothing to pay for.
 
 1. Copy the `files/k3-brief` folder to a place you can edit. It holds one file, `k3-brief.md`, a draft that names
    Moonshot AI as K3's maker and has no figures yet.
-2. Open `k3-brief.md` in your editor.
-3. Open a terminal beside it and go into the folder:
-
-   ```bash
-   cd <path to your k3-brief folder>
-   ```
+2. In Visual Studio Code, choose **File > Open Folder** and open your `k3-brief` folder, then open `k3-brief.md`.
+3. Open a terminal beside the draft: open the Command Palette (Command-Shift-P on macOS, Ctrl+Shift+P on Windows and
+   Linux) and run **Terminal: Create New Terminal in Editor Area to the Side**. It starts in the `k3-brief` folder.
 
 ## Steps
 
@@ -92,8 +91,8 @@ The files are public, so there's no account to create and nothing to pay for.
    You should see two table rows with their HTML tags still around them: Total Parameters at 2.8T, and Activated
    Parameters at 104B.
 
-8. In your editor, add these lines to `k3-brief.md`, below the line that names K3's maker. Check each figure against the
-   output in your terminal as you go:
+8. Click in `k3-brief.md` on the empty line below the one that names K3's maker, and type these lines there. Check
+   each figure against the output in your terminal as you go:
 
    ```markdown
    - 93 layers (config.json: num_hidden_layers): the first is dense (config.json: first_k_dense_replace), the other 92 are expert layers
@@ -104,4 +103,5 @@ The files are public, so there's no account to create and nothing to pay for.
    - 2.8 trillion total parameters (README.md), 104 billion active for any single token (README.md)
    ```
 
-9. Save the file. Every figure in the brief now has its source beside it.
+9. Save the file (Command-S on macOS, Ctrl+S on Windows and Linux). The brief is nine lines long, and every figure in
+   it has its source beside it.
