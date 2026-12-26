@@ -10,11 +10,9 @@ Then you'll see when to require the tool, so K3 has to read the log first and st
 - A Bash or Zsh terminal. Terminal on macOS works as it is, and so does a Linux terminal. On Windows, use Windows
   Subsystem for Linux (WSL).
 - Python 3.9 or later. Run `python3 --version` to check yours. The script needs no extra packages.
-- A [Kimi API Platform](https://platform.kimi.ai/) account with credit. Moonshot AI asks you to add at least $1 before
-  you can use the API.
+- A Kimi API Platform account. Add at least $1 to unlock Kimi K3. [Kimi K3 access requirements](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart#access-requirements)
 
-Moonshot AI charges your credit for the tokens K3 reads and writes. Running all the steps once costs about five cents.
-The [pricing page](https://platform.kimi.ai/docs/pricing/chat) has the current prices.
+Moonshot AI charges your credit for the tokens K3 reads and writes. The cost depends on how many tokens each request uses. [Kimi API pricing](https://platform.kimi.ai/docs/pricing/chat)
 
 ## Set up
 
@@ -26,13 +24,18 @@ The [pricing page](https://platform.kimi.ai/docs/pricing/chat) has the current p
 
 2. Add credit on the [recharge page](https://platform.kimi.ai/console/recharge), if you haven't already. Then create a
    key on the [API Keys page](https://platform.kimi.ai/console/api-keys) and copy it.
-3. Open a terminal in your `build-triage` folder and save the key for this window:
+3. Open a terminal in your `build-triage` folder and run this block to enter your key.
 
    ```bash
-   export KIMI_API_KEY="<your key>"
+   {
+     printf 'Kimi API key: '
+     IFS= read -rs KIMI_API_KEY
+     printf '\n'
+     export KIMI_API_KEY
+   }
    ```
 
-   Keep using the same window. A new one starts without the key.
+   At the prompt, paste `<your key>` and press Return. Your key stays hidden while you enter it. Keep using the same terminal window.
 
 ## Steps
 
