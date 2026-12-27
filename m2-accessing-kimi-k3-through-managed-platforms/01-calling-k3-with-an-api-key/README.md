@@ -80,9 +80,8 @@ This demo has no files to copy. It starts in an empty folder, with your API key 
    curl https://api.moonshot.ai/v1/chat/completions -H "Authorization: Bearer $MOONSHOT_API_KEY" -H "Content-Type: application/json" -d '{"model": "kimi-k3", "messages": [{"role": "user", "content": "In one short sentence, say which model is answering this request."}]}'
    ```
 
-   You should see one block of JSON. Look for `"model":"kimi-k3"`, which names the model that answered, and for K3's
-   sentence in `content`. K3 words its answer differently each time and may call itself only Kimi, so go by the `model`
-   field.
+   You should see one block of JSON. Look for `"model":"kimi-k3"`, which matches the model your request asked for, and
+   for K3's sentence in `content`. K3 words the answer differently each time and may call itself only Kimi.
 
 4. Give Kimi Code the model name, Moonshot's API address, and the same key:
 
@@ -100,7 +99,7 @@ This demo has no files to copy. It starts in an empty folder, with your API key 
 
    You should see the Kimi Code version, K3's reasoning, and a one-sentence answer. The last line is a command for
    picking this session up again, which you don't need here. Kimi Code doesn't ask you to sign in. The answer may name
-   Kimi or Kimi Code instead of K3. The `KIMI_MODEL_NAME` setting is what picks the model.
+   Kimi or Kimi Code instead of K3. You choose `kimi-k3` in the `KIMI_MODEL_NAME` setting.
 
 ## Clean up
 
