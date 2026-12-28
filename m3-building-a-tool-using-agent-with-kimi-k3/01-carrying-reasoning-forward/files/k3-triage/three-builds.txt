@@ -1,0 +1,16 @@
+--- payments nightly build (runner-1) ---
+[01:02:10] cache: restored deps-v7 (212 MB)
+[01:02:11] install: requirements already satisfied
+[01:09:55] test: test_charge FAILED: ImportError: cannot import name 'charge_v2' from 'libpay'
+--- orders nightly build (runner-3) ---
+[01:15:01] cache: restored deps-v7 (212 MB)
+[01:15:02] install: requirements already satisfied
+[01:19:44] test: test_upload FAILED: ConnectionError: registry unreachable
+[01:20:02] test: test_upload passed on retry
+[01:21:30] test: test_confirm_order FAILED: AttributeError: module 'libpay' has no attribute 'confirm_order'
+--- reports nightly build (runner-2) ---
+[01:30:44] cache: restored deps-v7 (212 MB)
+[01:30:45] install: requirements already satisfied
+[01:37:12] test: test_refund_report TIMEOUT after 300s: libpay 1.4.0 sent an unknown refund status, retrying
+--- change log ---
+[00:40:00] requirements.txt: libpay 1.4.0 -> 1.6.2, cache name deps-v7 unchanged
