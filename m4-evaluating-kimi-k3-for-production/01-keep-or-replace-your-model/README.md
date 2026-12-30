@@ -76,7 +76,7 @@ Your waits, token counts, and costs will differ from the demo's numbers, and the
    python3 evaluate.py kimi-k3 high
    ```
 
-   Above the table, your terminal prints `kimi-k3 at high effort on Kimi API Platform, 4 tasks`, the `Run ID:` line, `Shared opening: one Python block + Globomantics Python SDK reference v4.2`, and the 12-character `Opening text fingerprint:` hash. Each task row prints `pass` or `FAIL`, `first text` and `last text` (elapsed seconds from send to the first and last readable answer text, thinking time included, or `no answer` if no readable text arrived), reported `cache read` and `cache write` token counts (`n/r` means the provider omitted the counter, kept distinct from a reported `0`), and `cost`. The script saves `results-kimi-k3.json` in `k3-eval`, including stream-close times as a cross-check. In the demo's run, Kimi K3 printed `4/4 passed, 4/4 timed, median first text 3.7 s, avg cost $0.005072`, with `retry-after` starting at `5.2 s` and finishing at `8.2 s`, cache reads `n/r`, `1536`, `1536`, `1536`, and cache writes `1536`, `0`, `0`, `0`.
+   Above the table, your terminal prints `kimi-k3 at high effort on Kimi API Platform, 4 tasks`, the `Run ID:` line, `Shared opening: one Python block + Globomantics Python SDK reference v4.2`, and the 12-character `Opening text fingerprint:` hash. Each task row prints `pass` or `FAIL`, `first text` and `last text` (elapsed seconds from send to the first and last readable answer text, thinking time included, or `no answer` if no readable text arrived), reported `cache read` and `cache write` token counts (`n/r` means the provider omitted the counter, kept distinct from a reported `0`), and `cost`. The script saves `results-kimi-k3.json` in `k3-eval`, including stream-close times as a cross-check. In the demo's run, Kimi K3 printed `4/4 passed, 4/4 timed, median first text 3.5 s, avg cost $0.005160`, with `retry-after` starting at `4.1 s` and finishing at `8.0 s`, cache reads `n/r`, `1536`, `1536`, `1536`, and cache writes `1536`, `0`, `0`, `0`.
 
 3. Check the first Kimi K3 task's bill charge by charge:
 
@@ -84,7 +84,7 @@ Your waits, token counts, and costs will differ from the demo's numbers, and the
    python3 price.py kimi-k3 1
    ```
 
-   You should see all five published rates per million tokens (`uncached input`, `cached input`, `5-minute cache writes`, `1-hour cache writes`, and `output`), followed by each charge for task 1 (`retry-after`). Kimi API Platform defaults to five-minute writes (`$3.000` per million), not one-hour writes (`$6.000` per million). The output also notes when the cache-read count is unreported (carrying no read charge) and shows how many reasoning tokens are already inside `output` (billed once). `By hand` and `Script` match (`$0.010263` in the demo's run, with `1536` five-minute write tokens, `0` one-hour write tokens, and `93` reasoning tokens inside `output`).
+   You should see all five published rates per million tokens (`uncached input`, `cached input`, `5-minute cache writes`, `1-hour cache writes`, and `output`), followed by each charge for task 1 (`retry-after`). Kimi API Platform defaults to five-minute writes (`$3.000` per million), not one-hour writes (`$6.000` per million). The output also notes when the cache-read count is unreported (carrying no read charge) and shows how many reasoning tokens are already inside `output` (billed once). `By hand` and `Script` match (`$0.009492` in the demo's run, with `1536` five-minute write tokens, `0` one-hour write tokens, and `32` reasoning tokens inside `output`).
 
 4. Score the same four requests on GPT-5.4 mini at medium effort:
 
@@ -92,7 +92,7 @@ Your waits, token counts, and costs will differ from the demo's numbers, and the
    python3 evaluate.py gpt-5.4-mini medium
    ```
 
-   Above the table, your terminal prints `gpt-5.4-mini at medium effort on Microsoft Foundry, 4 tasks` with the same `Run ID:`, `Shared opening:`, and `Opening text fingerprint:` lines seen in step 2. The script saves `results-gpt-5.4-mini.json` in `k3-eval`. In the demo's run, GPT-5.4 mini printed `4/4 passed, 4/4 timed, median first text 1.0 s, avg cost $0.001634`, with cache reads `0`, `1280`, `1280`, `1280` and cache writes `n/r`, `n/r`, `n/r`, `n/r` because Foundry reports no separate cache-write count.
+   Above the table, your terminal prints `gpt-5.4-mini at medium effort on Microsoft Foundry, 4 tasks` with the same `Run ID:`, `Shared opening:`, and `Opening text fingerprint:` lines seen in step 2. The script saves `results-gpt-5.4-mini.json` in `k3-eval`. In the demo's run, GPT-5.4 mini printed `4/4 passed, 4/4 timed, median first text 0.9 s, avg cost $0.002071`, with cache reads `0`, `1280`, `1280`, `1280` and cache writes `n/r`, `n/r`, `n/r`, `n/r` because Foundry reports no separate cache-write count.
 
 5. Compare both models against the team's rule:
 
