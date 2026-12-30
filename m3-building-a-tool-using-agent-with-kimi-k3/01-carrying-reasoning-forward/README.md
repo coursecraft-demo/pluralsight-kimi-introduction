@@ -118,16 +118,6 @@ K3's reasoning and answers vary on every run, so your text and token counts won'
    holding `libpay` 1.4.0 after `requirements.txt` moved to 1.6.2, with a much higher `reasoning_tokens` estimate than the
    `runner-3` lookup at `max` in step 5.
 
-8. Print `three-builds.txt` to check K3's quoted evidence against the source log:
-
-   ```bash
-   cat three-builds.txt
-   ```
-
-   Look for `restored deps-v7` under the payments, orders, and reports builds, the reports timeout naming `libpay 1.4.0`,
-   and the change-log line showing `requirements.txt` moved from `1.4.0` to `1.6.2` while the cache name `deps-v7` stayed
-   the same.
-
 ## Clean up
 
 Remove the generated `first-reply.json` file and run `unset KIMI_API_KEY` in the terminal. If you created an API key
