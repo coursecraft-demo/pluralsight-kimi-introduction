@@ -2,60 +2,53 @@
 
 ## What this demo shows
 
-You'll send Kimi K3 a request that Together AI processes only in the United States. You'll also see that Together AI
-refuses a model its US endpoint doesn't run, instead of processing your prompt somewhere else.
+You'll send a harmless prompt to DeepSeek V4.1 Flash 1017 Fast (a chat model left off Together AI's US-only list) at Together AI's standard address, switch only the hostname to `us-api.together.ai` to watch Together AI refuse the request, and then switch only the model to Kimi K3. Seeing Together AI refuse the unsupported model confirms `us-api.together.ai` rejects an unsupported model instead of routing the request outside the United States, and seeing Kimi K3 reply confirms Kimi K3 answers from the US address.
 
 ## What you need
 
-- A Bash or Zsh terminal. Terminal on macOS works as it is, and so does a Linux terminal. On Windows, use Windows
-  Subsystem for Linux (WSL).
-- curl 7.34 or later. It comes with macOS. Run `curl --version` to check yours.
-- A [Together AI](https://api.together.ai/) account with credits. A new account can't create an API key or run a model
-  until you buy at least $15 in credits.
+- A Bash or Zsh terminal. Terminal on macOS works as shipped, and a Linux terminal works too. On Windows, use Windows Subsystem for Linux (WSL).
+- curl 7.34 or later. macOS includes curl. Run `curl --version` to check your version.
+- A [Together AI](https://api.together.ai/) account with credits. A new organization can't create an API key or run a model until you buy at least $15 in credits.
 
-Together AI charges your credits for the tokens K3 reads and writes, and the US endpoint costs 1.25 times the standard
-price. The one K3 request in this demo costs less than a cent. The refused request doesn't run a model.
+Together AI charges your credits for the tokens DeepSeek V4.1 Flash 1017 Fast and Kimi K3 read and write. The US endpoint costs 1.25 times the standard serverless rate for input, cached input, and output tokens. The two answered requests in this demo together cost less than a cent, and the refused request runs no model.
 
 ## Set up
 
-This demo has no files to copy. It starts in an empty folder, with your API key saved in the terminal.
+This demo has no files to copy. You start in an empty folder with your API key stored in the terminal's environment.
 
-1. Buy your credits in Together AI's
+1. Buy credits in Together AI's
    [billing settings](https://api.together.ai/settings/organization/~current/billing), if you haven't already.
 2. Open the [API keys page](https://api.together.ai/settings/projects/~current/api-keys), select **Create key**, name
-   the key, and copy it. Together AI shows it only once.
-3. Open your terminal, then make the folder and go into it:
+   the key, and copy the key value. Together AI shows a new key only once.
+3. Open your terminal, make an empty folder named `ticket-summarizer`, and go into `ticket-summarizer`:
 
    ```bash
    mkdir ticket-summarizer
    cd ticket-summarizer
    ```
 
-4. Save your key for this terminal window:
+4. Store your key as `TOGETHER_API_KEY` for the open terminal window:
 
    ```bash
    export TOGETHER_API_KEY="<your key>"
    ```
 
-   Keep using the same window. A new one starts without the key.
+   Stay in the same terminal window for the steps below. A new terminal window starts without `TOGETHER_API_KEY`.
 
 ## Steps
 
-1. Send K3 a prompt at the US endpoint. The address starts with `us-api`. Together AI's standard address starts with
-   `api`, and it doesn't promise where your prompt is processed.
+1. Send `"In one short sentence, say hello."` to `deepseek-ai/DeepSeek-V4.1-Flash-1017-fast` at Together AI's standard address, `api.together.ai`. Requests to `api.together.ai` don't guarantee US processing.
 
    ```bash
-   curl https://us-api.together.ai/v1/chat/completions -H "Authorization: Bearer $TOGETHER_API_KEY" -H "Content-Type: application/json" -d '{"model": "moonshotai/Kimi-K3", "messages": [{"role": "user", "content": "In one short sentence, say hello."}]}'
+   curl https://api.together.ai/v1/chat/completions -H "Authorization: Bearer $TOGETHER_API_KEY" -H "Content-Type: application/json" -d '{"model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast", "messages": [{"role": "user", "content": "In one short sentence, say hello."}]}'
    ```
 
-   You should see one block of JSON. Look for `"model":"moonshotai/Kimi-K3"`, which names the model that answered, and
-   for K3's hello in `content`. Your greeting may be worded differently from the one in the video.
+   You should see one JSON response containing `"model":"deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"` and a short greeting in `content`. The greeting wording and `reasoning_content` (`null` or reasoning text) vary across calls. Seeing a reply confirms your API key works.
 
-2. Send the same prompt to the same address, but ask for Ternary Bonsai 27B, a model Together AI doesn't run at the US
-   endpoint:
+2. Send the same request again, changing only the hostname from `api.together.ai` to `us-api.together.ai`:
 
    ```bash
-   curl https://us-api.together.ai/v1/chat/completions -H "Authorization: Bearer $TOGETHER_API_KEY" -H "Content-Type: application/json" -d '{"model": "Prism-ML/Ternary-Bonsai-27B", "messages": [{"role": "user", "content": "In one short sentence, say hello."}]}'
+   curl https://us-api.together.ai/v1/chat/completions -H "Authorization: Bearer $TOGETHER_API_KEY" -H "Content-Type: application/json" -d '{"model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast", "messages": [{"role": "user", "content": "In one short sentence, say hello."}]}'
    ```
 
    You should see an error and no answer from any model:
@@ -64,14 +57,18 @@ This demo has no files to copy. It starts in an empty folder, with your API key 
    {"error":{"message":"Model not available in the requested region.","type":"region_unavailable","param":null}}
    ```
 
-   The US endpoint's models can change. If this one answers, use a model that isn't on Together AI's
-   [list for the US endpoint](https://docs.together.ai/docs/serverless/geo-specific-inference).
+   Together AI's US endpoint refuses unsupported models instead of falling back to another region. The US endpoint's model list can change, so if `deepseek-ai/DeepSeek-V4.1-Flash-1017-fast` answers instead of returning `region_unavailable`, run steps 1 and 2 again with a model left off Together AI's [US-only model list](https://docs.together.ai/docs/serverless/geo-specific-inference).
 
-The US endpoint covers where Together AI processes your prompt. It doesn't cover where data is stored, where logs are
-written, or how the request travels over the network.
+3. Keep `us-api.together.ai` and the same prompt from step 2, and change only the model to `moonshotai/Kimi-K3`:
+
+   ```bash
+   curl https://us-api.together.ai/v1/chat/completions -H "Authorization: Bearer $TOGETHER_API_KEY" -H "Content-Type: application/json" -d '{"model": "moonshotai/Kimi-K3", "messages": [{"role": "user", "content": "In one short sentence, say hello."}]}'
+   ```
+
+   You should see one JSON response containing `"model":"moonshotai/Kimi-K3"` and a one-sentence greeting in `content`. The greeting wording and `reasoning_content` vary across calls, and the `model` field confirms Kimi K3 answered from the US endpoint.
+
+Requests to `us-api.together.ai` guarantee US inference processing only. The guarantee doesn't cover where data is stored, where logs are written, or how network traffic is routed.
 
 ## Clean up
 
-The two requests leave nothing running at Together AI. If you made the API key only for this demo, open the
-[API keys page](https://api.together.ai/settings/projects/~current/api-keys), open the three-dot menu on the key's row,
-and select **Revoke key**. Unused credits stay in your account and don't expire.
+The three requests leave nothing running at Together AI. If you created the API key only for this demo, open the [API keys page](https://api.together.ai/settings/projects/~current/api-keys), open the three-dot menu on the key's row, and select **Revoke key**. Unused credits stay in your account and don't expire.
