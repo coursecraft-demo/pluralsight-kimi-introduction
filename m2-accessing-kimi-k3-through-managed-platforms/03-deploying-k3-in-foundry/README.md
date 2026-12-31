@@ -11,7 +11,8 @@ your new deployment its first request from a short Python script.
   Subsystem for Linux (WSL).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 2.80 or later. Run `az version` to check yours.
 - Python 3.9 or later. Run `python3 --version` to check yours.
-- A web browser.
+- Visual Studio Code, to read the Python script.
+- A web browser, such as Google Chrome.
 - An Azure subscription where you have the Owner or Contributor role. Azure asks for multifactor authentication (MFA)
   before it lets you create anything, so set that up for your account first.
 
@@ -116,23 +117,20 @@ everything at the end without touching your team's work.
    You should see the endpoint, which is the address your code calls, a key that stays masked, and `DataZoneStandard` as
    the deployment type.
 
-6. In your terminal, read the script before you run it:
+6. Open the `foundry-k3` folder in Visual Studio Code, then open `foundry_request.py` to read the full 22-line script.
 
-   ```bash
-   cat foundry_request.py
-   ```
+   You should see `foundry_request.py` read `FOUNDRY_ENDPOINT`, `FOUNDRY_API_KEY`, and `FOUNDRY_DEPLOYMENT` from the
+   environment variables you saved, so the key stays out of the code. The script adds `/openai/v1/chat/completions` to the
+   endpoint, sends K3 the prompt "In one short sentence, say hello.", and prints the reply's model name and text.
 
-   It takes the endpoint, the key, and the deployment name from the values you saved, so none of them is in the code. It
-   sends K3 one prompt: "In one short sentence, say hello."
-
-7. Run it:
+7. Switch back to your terminal in the `foundry-k3` folder and run the script:
 
    ```bash
    python3 foundry_request.py
    ```
 
-   You should see `FW-Kimi-K3`, then a short hello. K3 words its greeting differently each time. If Python can't find the
-   address, wait a few minutes and try again, because a new resource's address can take a while to start working.
+   You should see `FW-Kimi-K3`, then a short hello from K3. K3 words the greeting differently each time. If Python can't
+   find the address, wait a few minutes and try again, because a new resource's address can take a while to start working.
 
 ## Clean up
 
