@@ -11,10 +11,9 @@ question. You'll also set how hard K3 thinks: low for a quick lookup and max for
   Subsystem for Linux (WSL).
 - Python 3.9 or later. Run `python3 --version` to check yours. `triage.py` uses only the Python standard library, so there
   are no extra packages to install.
-- A [Kimi API Platform](https://platform.kimi.ai/) account with credit. Moonshot AI lets you unlock Kimi K3 with $1, but
-  accounts under $10 in total top-ups stay on the starter tier of three requests a minute (check your current tier in
-  the API console). Each new question makes three API requests, and each follow-up makes four, so staying under $10 in
-  total top-ups can trigger `HTTP Error 429`.
+- A [Kimi API Platform](https://platform.kimi.ai/) account with credit. A $1 top-up unlocks Kimi K3. Your total top-ups
+  determine your rate limits. Each new question makes three API requests, and each follow-up makes
+  four. If you get `HTTP Error 429`, check your account limits. [Kimi API rate limits](https://platform.kimi.ai/docs/pricing/limits)
 
 Moonshot AI charges for input and output tokens, including reasoning tokens. Check the
 [pricing page](https://platform.kimi.ai/docs/pricing/chat) for current rates.
@@ -43,7 +42,7 @@ and 4 before asking a new question.
 
 ## Steps
 
-K3's reasoning and answers vary on every run, so your text and token counts won't match the video.
+K3's reasoning, answers, and token counts may differ from the demo.
 
 1. Print the storefront build log so you can read what K3 will see:
 
@@ -85,9 +84,8 @@ K3's reasoning and answers vary on every run, so your text and token counts won'
    K3 should name `test_checkout` again. Compare the last two lines: the API's `prompt_tokens` should be higher than the
    estimate on the line below by step 2's `reasoning_tokens` estimate (1,466 versus 494 in the video, up 972), showing that the reasoning reached K3. Both
    follow-ups name the same test because the storefront log in the first question already mentions `test_checkout`.
-   Send the whole reply
-   back anyway: Moonshot AI requires the complete assistant message, reasoning included, on every multi-turn call with
-   K3.
+   To carry reasoning into a follow-up, send the complete assistant message as shown in the
+   [Kimi K3 guide](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart#reasoning-effort).
 
 5. Ask which runner the build used, leaving out `--effort`:
 
@@ -106,8 +104,8 @@ K3's reasoning and answers vary on every run, so your text and token counts won'
    python3 triage.py 'Which runner did this build run on?' --effort low
    ```
 
-   You should see `runner-3` again, usually with a lower `reasoning_tokens` estimate than in step 5 (3 in the video).
-   Live counts vary, so if the two estimates happen to be close, run steps 5 and 6 again.
+   Look for `runner-3` again and compare the two `reasoning_tokens` estimates. In the demo, the estimate fell
+   from 79 when the request omitted `reasoning_effort` to 3 when the request set it to `low`.
 
 7. Ask K3 to find a shared cause across three failed builds with `reasoning_effort` set to `max` and quote the evidence:
 
@@ -116,11 +114,10 @@ K3's reasoning and answers vary on every run, so your text and token counts won'
    ```
 
    This request sends `three-builds.txt` instead of `build-log.txt` and may take longer than the runner lookup, with
-   reasoning that may scroll past the top of the window. K3 should trace the failures to the reused `deps-v7` cache still
-   holding `libpay` 1.4.0 after `requirements.txt` moved to 1.6.2, and quote supporting lines from `three-builds.txt` (in
-   the video, K3 quotes the reports build restoring `deps-v7` and `test_refund_report` timing out on `libpay` 1.4.0). You
-   should see a much higher `reasoning_tokens` estimate (845 in the video) than for the `runner-3` lookup in step 5, where
-   `triage.py` omitted `reasoning_effort`.
+   reasoning that may scroll past the top of the window. Look for K3 to trace the failures to the builds reusing
+   `libpay` 1.4.0 from the `deps-v7` dependency cache. In the demo, K3 quotes the reports build restoring `deps-v7`
+   at 01:30:44 and `test_refund_report` timing out on `libpay` 1.4.0 at 01:37:12. The script estimates 845 reasoning
+   tokens for this investigation at explicit `max`, compared with 79 for the lookup that omitted the field.
 
 ## Clean up
 
