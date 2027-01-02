@@ -27,10 +27,10 @@ Moonshot AI requires a $1 minimum top-up to use Kimi K3. The API charges for inp
    cp ../files/build-triage/triage.py triage.py
    ```
 
-2. Add credit if needed and create a key if you don't have one. In the same terminal, replace `<your key>` with your key. [Top up](https://platform.kimi.ai/console/recharge) · [API Keys](https://platform.kimi.ai/console/api-keys)
+2. Add credit if needed and create an API key. In the same terminal, run the command, paste `<your key>` at the blank input, and press Return. The terminal hides what you paste. [Top up](https://platform.kimi.ai/console/recharge) · [API Keys](https://platform.kimi.ai/console/api-keys)
 
    ```bash
-   export KIMI_API_KEY="<your key>"
+   IFS= read -rs KIMI_API_KEY && export KIMI_API_KEY
    ```
 
 3. Open `build-triage` in Visual Studio Code. Open `dashboard.png`, `logs/482.log`, and `triage.py`, leaving `triage.py` active at the top. Turn off `diffEditor.renderSideBySide` in Settings for an inline diff.
@@ -41,16 +41,16 @@ Moonshot AI requires a $1 minimum top-up to use Kimi K3. The API charges for inp
 
    > Was the disk-space error recorded before or after the failed test in the attached screenshot? Quote the log lines you used.
 
-2. Open `dashboard.png`. Nightly build 482 shows one Integration tests failure, **checkout flow**.
+2. Open `dashboard.png`. Nightly build 482 shows 37 passed and one failed under Integration tests. The failing test is **checkout flow**.
 3. Switch to the terminal in `build-triage` and run the agent.
 
    ```bash
    python3 triage.py
    ```
 
-   K3's reasoning should name build 482 and checkout flow from the screenshot. Look for `tool call: read_log {"build": 482}` with a call ID. Leave the script paused at `Press Return to run read_log and send the log back`.
+   Look for `Sending to K3: image_url + text` and `finish_reason: tool_calls`. K3 should name build 482 and checkout flow in its reasoning and print `tool call: read_log {"build": 482}` with a call ID. Leave the script paused at `Press Return to run read_log and send the log back`.
 4. In Visual Studio Code, return to `triage.py`. Find `read_log(build)` and follow build 482 to `logs/482.log`. Scroll to `main()`. The script keeps the screenshot and question in `messages`, adds K3's full reply, then adds the log in a tool message with the matching call ID.
-5. Back in the terminal, press Return. The script prints the log, sends the log back, and prints `finish_reason: stop` followed by K3's answer. The wording can vary. Look for both complete lines, even if the terminal wraps them.
+5. Back in the terminal, press Return. The script prints build 482's log, sends the log back, and prints `finish_reason: stop` followed by K3's answer. Look for both complete quotes, even if the terminal wraps them.
 
    ```text
    02:11:00 [integration-tests] ERROR: test_checkout failed: timed out after 240s waiting for order confirmation
@@ -61,4 +61,4 @@ Moonshot AI requires a $1 minimum top-up to use Kimi K3. The API charges for inp
 
 ## Clean up
 
-If you created a key for this demo, delete that key from [API Keys](https://platform.kimi.ai/console/api-keys).
+If you created a key for this demo, delete that key from [API Keys](https://platform.kimi.ai/console/api-keys). Close the terminal session to clear the key from its environment.
