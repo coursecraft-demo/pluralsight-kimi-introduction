@@ -71,9 +71,8 @@ K3's reasoning, answers, and token counts may differ from the demo.
    python3 triage.py 'Did any test fail as well?' --reply answer-only
    ```
 
-   K3 should name `test_checkout`, which timed out. Compare the last two lines: the API's `prompt_tokens` matches the
-   estimate printed on the line below for a prompt without the first reply's reasoning (494 in the video). K3 never received the first
-   reply's reasoning.
+   K3 should name `test_checkout`, which timed out. Note the API's `prompt_tokens` count. In the demo,
+   the count was 494, matching the script's estimate for a prompt without the first reply's reasoning.
 
 4. Ask the same follow-up, and send back K3's whole first reply, reasoning included:
 
@@ -81,11 +80,11 @@ K3's reasoning, answers, and token counts may differ from the demo.
    python3 triage.py 'Did any test fail as well?' --reply whole
    ```
 
-   K3 should name `test_checkout` again. Compare the last two lines: the API's `prompt_tokens` should be higher than the
-   estimate on the line below by step 2's `reasoning_tokens` estimate (1,466 versus 494 in the video, up 972), showing that the reasoning reached K3. Both
-   follow-ups name the same test because the storefront log in the first question already mentions `test_checkout`.
-   To carry reasoning into a follow-up, send the complete assistant message as shown in the
-   [Kimi K3 guide](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart#reasoning-effort).
+   K3 should name `test_checkout` again. Compare the API's `prompt_tokens` for both follow-ups.
+   In the demo, the count rose from 494 to 1,466. The increase of 972 matches step 2's reasoning token estimate,
+   showing that the next request carried the first reply's reasoning. Both follow-ups include the storefront log,
+   which names `test_checkout`. Send the complete assistant message to carry reasoning into a follow-up.
+   [Kimi K3 guide](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart#reasoning-effort)
 
 5. Ask which runner the build used, leaving out `--effort`:
 
